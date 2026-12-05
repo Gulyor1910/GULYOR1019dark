@@ -1,0 +1,40 @@
+# Environment files: keep only the documented template in version control
+.env*
+!.env.example
+
+# Local databases and generated files
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+node_modules/
+coverage/
+dist/
+build/
+
+# Secrets, certificates, logs and temporary files
+secrets/
+*.secret
+*.token
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+.npmrc
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+.tmp/
+tmp/
+temp/
+
+# Tooling and OS noise
+.vercel/
+.DS_Store
+Thumbs.db

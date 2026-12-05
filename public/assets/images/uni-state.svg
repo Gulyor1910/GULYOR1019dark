@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="20" fill="#F0FDFA"/>
+  <circle cx="540" cy="70" r="90" fill="#CCFBF1"/>
+  <circle cx="90" cy="310" r="80" fill="#E0F2FE"/>
+  <rect x="130" y="135" width="380" height="165" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
+  <path d="M105 135L320 55L535 135H105Z" fill="#0F172A"/>
+  <path d="M135 135L320 72L505 135H135Z" fill="#0D9488" opacity="0.9"/>
+  <rect x="175" y="165" width="34" height="110" rx="4" fill="#E2E8F0"/>
+  <rect x="245" y="165" width="34" height="110" rx="4" fill="#E2E8F0"/>
+  <rect x="361" y="165" width="34" height="110" rx="4" fill="#E2E8F0"/>
+  <rect x="431" y="165" width="34" height="110" rx="4" fill="#E2E8F0"/>
+  <rect x="296" y="195" width="48" height="105" rx="24" fill="#0F172A"/>
+  <rect x="95" y="298" width="450" height="14" rx="7" fill="#0F172A"/>
+  <circle cx="320" cy="108" r="14" fill="#F59E0B"/>
+  <text x="320" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F766E">O‘ZBEKISTON DAVLAT OLIYGOHI (NEYTRAL TASVIR)</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="20" fill="#0F172A"/>
+  <circle cx="520" cy="80" r="100" fill="#0D9488" opacity="0.22"/>
+  <circle cx="110" cy="280" r="90" fill="#3B82F6" opacity="0.18"/>
+  <circle cx="320" cy="155" r="88" stroke="#14B8A6" stroke-width="3" fill="#1E293B"/>
+  <ellipse cx="320" cy="155" rx="44" ry="88" stroke="#38BDF8" stroke-width="2"/>
+  <path d="M232 155H408M245 115H395M245 195H395" stroke="#38BDF8" stroke-width="2"/>
+  <rect x="250" y="255" width="140" height="34" rx="17" fill="#0D9488"/>
+  <text x="320" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">TOP-1000 XALQARO</text>
+  <text x="320" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#94A3B8">XALQARO UNIVERSITET (NEYTRAL TASVIR)</text>
+</svg>
