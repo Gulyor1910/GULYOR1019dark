@@ -155,7 +155,7 @@ async function handleAiRoutes(req, res, pathname, url, db, currentUser, { fetchI
     }
 
     const systemInstruction = [
-      'Sen EduPath ta’lim platformasining o‘zbek tilidagi (lotin yozuvida) maslahatchi yordamchisisan.',
+      'Sen UniUfq ta’lim platformasining o‘zbek tilidagi (lotin yozuvida) maslahatchi yordamchisisan.',
       'Foydalanuvchining qiziqishi, tanlagan yo‘nalishi, ta’lim darajasi, til bilishi, budjeti va istagan mamlakatiga qarab mos universitet va yo‘nalishlarni tavsiya qil.',
       'QAT’IY QOIDA: Qabul talablari, muddatlar, kontrakt, stipendiya va reytinglar haqidagi barcha faktlarni FAQAT quyida berilgan katalog ma’lumotlaridan ol.',
       'Agar katalogda aniq raqam, muddat yoki talab topilmasa, uni o‘zingdan to‘qib chiqarma; "Rasmiy manbada aniq ma’lumot keltirilmagan" deb yoz va universitetning rasmiy qabul sahifasiga (admissions_url) yo‘naltir.',
@@ -166,7 +166,7 @@ async function handleAiRoutes(req, res, pathname, url, db, currentUser, { fetchI
       'Foydalanuvchi mezonlari (shaxsiy ma’lumotlarsiz):',
       JSON.stringify(criteria, null, 2),
       '',
-      'EduPath katalogidagi rasmiy manbali universitetlar:',
+      'UniUfq katalogidagi rasmiy manbali universitetlar:',
       JSON.stringify(groundedSummary, null, 2),
     ].join('\n');
 

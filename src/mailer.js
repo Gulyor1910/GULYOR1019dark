@@ -100,7 +100,7 @@ function sendViaSmtp(mailCfg, { from, to, subject, text, html }) {
 
       const mimeBoundary = `edupath_${Date.now().toString(16)}`;
       const msg = [
-        `From: EduPath <${from}>`,
+        `From: UniUfq <${from}>`,
         `To: <${to}>`,
         `Subject: =?UTF-8?B?${Buffer.from(subject, 'utf8').toString('base64')}?=`,
         'MIME-Version: 1.0',

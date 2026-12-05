@@ -133,7 +133,7 @@ export function openAiAssistantModal(navigate) {
     wide: true,
     bodyHtml: `
       <p class="text-sm text-muted" style="margin-top:0">
-        Qiziqishlaringiz, yo‘nalish, til bilishingiz, budjet va mamlakatni kiriting — AI faqat EduPath katalogidagi rasmiy manbali ma’lumotlarga tayanib tavsiya beradi. Shaxsiy ma’lumotlaringiz yuborilmaydi.
+        Qiziqishlaringiz, yo‘nalish, til bilishingiz, budjet va mamlakatni kiriting — AI faqat UniUfq katalogidagi rasmiy manbali ma’lumotlarga tayanib tavsiya beradi. Shaxsiy ma’lumotlaringiz yuborilmaydi.
       </p>
       <form id="modal-ai-form">
         <div class="grid grid-2">

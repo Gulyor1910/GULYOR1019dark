@@ -51,7 +51,7 @@ function invokeHandler(requestHandler, path, { method = 'GET', body, cookie = ''
   });
 }
 
-describe('EduPath to‘liq funksional va xavfsizlik testlari', () => {
+describe('UniUfq to‘liq funksional va xavfsizlik testlari', () => {
   let requestHandler;
   let db;
   const sentEmails = [];
@@ -100,7 +100,7 @@ describe('EduPath to‘liq funksional va xavfsizlik testlari', () => {
 
     const indexRes = await reqJson(baseUrl, '/');
     assert.equal(indexRes.status, 200);
-    assert.ok(indexRes.data.raw.includes('EduPath'));
+    assert.ok(indexRes.data.raw.includes('UniUfq'));
 
     const cssRes = await reqJson(baseUrl, '/styles/main.css');
     assert.equal(cssRes.status, 200);

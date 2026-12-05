@@ -899,7 +899,7 @@ function renderStudioTab({ panel, p, u, appsRes, draft: savedDraft = {}, switchT
   };
 
   panel.querySelector('#st-dl-btn').onclick = () => {
-    const filename = `${docType === 'cv' ? 'EduPath-CV' : 'EduPath-Motivatsion-Xat'}-${docLang}.txt`;
+    const filename = `${docType === 'cv' ? 'UniUfq-CV' : 'UniUfq-Motivatsion-Xat'}-${docLang}.txt`;
     downloadTextFile(filename, outputEl.value);
     showToast(`${filename} yuklab olindi.`, 'success');
   };

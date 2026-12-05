@@ -1,6 +1,6 @@
-# EduPath — qabul va ta’lim platformasi
+# UniUfq — qabul va ta’lim platformasi
 
-EduPath O‘zbekiston va xorijdagi universitetlar hamda stipendiyalar katalogi, tavsiyalar, ariza/hujjat kuzatuvi, Gemini AI maslahatchisi, mentorlar va real vaqt chatini bir web-platformada jamlaydi. Backend Node.js 22+ va ichki `node:sqlite` asosida ishlaydi; tashqi npm kutubxonalari talab qilinmaydi.
+UniUfq O‘zbekiston va xorijdagi universitetlar hamda stipendiyalar katalogi, tavsiyalar, ariza/hujjat kuzatuvi, Gemini AI maslahatchisi, mentorlar va real vaqt chatini bir web-platformada jamlaydi. Backend Node.js 22+ va ichki `node:sqlite` asosida ishlaydi; tashqi npm kutubxonalari talab qilinmaydi.
 
 ## Fayllar tahlili va birlashtirish
 
@@ -8,7 +8,7 @@ EduPath O‘zbekiston va xorijdagi universitetlar hamda stipendiyalar katalogi, 
 - `src/` dagi backend birinchi manbadagi ma’lumotlar va biznes oqimlarini SQLite, sessiya cookie’lari, email tasdiqlash, parolni tiklash, ruxsatlar va Gemini server endpointlari bilan amalga oshiradi.
 - Ikkinchi manbadagi `edupath-standalone.html` hamda `js/data.js`, `js/ai-engine.js`, `js/student-panel.js`, `js/mentor-panel.js`, `js/admin-panel.js`, `js/app.js` prototipi AI moslashtirish, SOP, mentor va admin paneli g‘oyalarini beradi. U alohida Tailwind/localStorage ilovasi bo‘lib, o‘z serveri backend API’larini ishlatmaydi; undagi demo/simulyatsiya oqimlari production saytga ko‘chirilmagan. Mazmuniy imkoniyatlar mavjud haqiqiy backend va modulli UI bilan birlashtirilgan.
 - Root’dagi ikkinchi `index.html` prototip uchun statik kirish sahifasi; faol backend `public/index.html` ni serve qiladi. `edupath-standalone.html` va uning JS’i faol marshrut emas.
-- Email/Telegram auth, Gemini, user/mentor/admin API’lari va DB yagona EduPath serveri orqali ishlaydi. Bot alohida `bot/` process bo‘lib, faqat backend internal endpointi bilan maxfiy kalit orqali gaplashadi.
+- Email/Telegram auth, Gemini, user/mentor/admin API’lari va DB yagona UniUfq serveri orqali ishlaydi. Bot alohida `bot/` process bo‘lib, faqat backend internal endpointi bilan maxfiy kalit orqali gaplashadi.
 
 ## Tuzilma
 
@@ -71,7 +71,7 @@ Email ro‘yxatdan o‘tish va parolni tiklash uchun Resend (`RESEND_API_KEY`, `
 3. Saytni HTTPS URL’ga deploy qiling. Bot webhook processini `https://bot.example.uz` kabi HTTPS qo‘llaydigan URL’ga deploy qiling va `TELEGRAM_WEBHOOK_URL=https://bot.example.uz/telegram/webhook`, `API_BASE_URL=https://api.example.uz` (yoki bitta origin bo‘lsa sayt URL’i) kiriting.
 4. Deploy muhitida `npm run setup:telegram-webhook` bajaring. Telegram’dan webhook kelganda bot `X-Telegram-Bot-Api-Secret-Token` ni tekshiradi va update’ni `BOT_INTERNAL_SECRET` bilan sayt backend’iga yuboradi.
 5. Saytga email bilan kiring → **Kabinet → Profil → Telegram’ni ulash** → botda **Start** bosing. Link 10 daqiqada expire bo‘ladi va bir marta ishlaydi. Saytdan boshlanmagan `/start` bot userini DB’da ro‘yxatga oladi; bot javobidagi 5 daqiqalik bir martalik kirish havolasi unga web sessiya ochadi.
-6. Bot buyruqlari BotFather menyusiga `npm run setup:telegram-webhook` orqali yoziladi: `/start`, `/profile`, `/notifications`, `/mentor`, `/suhbatlar`, `/javob`, `/help`. Yangi mentor chat so‘rovi/xabari ulangan Telegram akkauntiga yuboriladi. Botdan yuborilgan matn buyruqlari backend orqali qayta ishlanadi; bot tokeni frontendga berilmaydi.
+6. Buyruqlar menyusini alohida `npm run setup:telegram-commands` bilan o‘rnating va qayta tekshiring: `/start`, `/profile`, `/notifications`, `/mentor`, `/suhbatlar`, `/javob`, `/help`. To‘liq deploydan so‘ng `npm run setup:telegram-webhook` webhookni ro‘yxatga oladi va buyruqlarni ham yangilaydi. Yangi mentor chat so‘rovi/xabari ulangan Telegram akkauntiga yuboriladi. Botdan yuborilgan matn buyruqlari backend orqali qayta ishlanadi; bot tokeni frontendga berilmaydi.
 
 ### Mentor bilan bog‘lanish
 

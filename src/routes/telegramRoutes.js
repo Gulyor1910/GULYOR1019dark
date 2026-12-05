@@ -67,7 +67,7 @@ function persistMentorMessage(db, sseHub, student, mentorId, text) {
     db.prepare('UPDATE conversations SET updated_at = ? WHERE id = ?').run(now, conversation.id);
     message = db.prepare(`SELECT m.*, u.full_name AS sender_name, u.role AS sender_role FROM messages m JOIN users u ON u.id=m.sender_id WHERE m.id=?`).get(messageId);
     sseHub?.emitToUser(mentor.id, 'new_message', { conversation_id: conversation.id, message });
-    void sendTelegramNotification(db, mentor.id, `EduPath: ${student.full_name} sizga ${conversation.status === 'pending' ? 'yangi murojaat' : 'xabar'} yubordi. Suhbat #${conversation.id}. ${conversation.status === 'pending' ? 'Sayt kabinetida so‘rovni qabul qiling, so‘ng botda javob bering.' : `Javob: /javob ${conversation.id} <xabar>`}`);
+    void sendTelegramNotification(db, mentor.id, `UniUfq: ${student.full_name} sizga ${conversation.status === 'pending' ? 'yangi murojaat' : 'xabar'} yubordi. Suhbat #${conversation.id}. ${conversation.status === 'pending' ? 'Sayt kabinetida so‘rovni qabul qiling, so‘ng botda javob bering.' : `Javob: /javob ${conversation.id} <xabar>`}`);
   }
   return { mentor, conversation, message };
 }
@@ -119,7 +119,7 @@ async function handleDocumentAnalysis(req, res, db) {
   let parts;
   const mimeType = allowedMimes.includes(declaredMime) ? declaredMime : allowedMimes[0];
   const caption = String(body.caption || '').trim().slice(0, 1000);
-  const prompt = `EduPath uchun hujjat tahlilchisisan. Yuklangan materialni ${filename} fayli sifatida o‘qi. O‘zbek tilida lotin yozuvida qisqa va aniq tahlil ber: hujjat turi, asosiy mazmun, muhim sana/raqamlar, yetishmayotgan yoki tekshirilishi kerak bo‘lgan joylar va amaliy keyingi qadamlar. Ko‘rinmagan ma’lumotni taxmin qilma. Rasmiy hujjat bo‘lsa yakuniy qaror o‘rnini bosmasligini eslat.${caption ? ` Foydalanuvchi izohi: ${caption}` : ''}`;
+  const prompt = `UniUfq uchun hujjat tahlilchisisan. Yuklangan materialni ${filename} fayli sifatida o‘qi. O‘zbek tilida lotin yozuvida qisqa va aniq tahlil ber: hujjat turi, asosiy mazmun, muhim sana/raqamlar, yetishmayotgan yoki tekshirilishi kerak bo‘lgan joylar va amaliy keyingi qadamlar. Ko‘rinmagan ma’lumotni taxmin qilma. Rasmiy hujjat bo‘lsa yakuniy qaror o‘rnini bosmasligini eslat.${caption ? ` Foydalanuvchi izohi: ${caption}` : ''}`;
   try {
     const officeText = ['.docx', '.xlsx', '.pptx'].includes(extension) ? extractOfficeText(buffer, extension) : null;
     const textOnly = ['.txt', '.md', '.csv', '.tsv', '.json'].includes(extension);
@@ -205,7 +205,7 @@ async function handleTelegramRoutes(req, res, pathname, url, db, currentUser, ss
     const callback = body.callback_query;
     const msg = body.message || body.edited_message || callback?.message;
     const from = callback?.from || msg?.from;
-    if (!from?.id) return sendJson(res, 200, { ok: true, reply: 'EduPath botiga xush kelibsiz. /help buyrug‘idan foydalaning.' });
+    if (!from?.id) return sendJson(res, 200, { ok: true, reply: 'UniUfq botiga xush kelibsiz. /help buyrug‘idan foydalaning.' });
     const telegramId = String(from.id);
     const text = String(msg?.text || '').trim();
     if (text.startsWith('/start')) {
@@ -214,11 +214,11 @@ async function handleTelegramRoutes(req, res, pathname, url, db, currentUser, ss
         const link = db.prepare(`SELECT user_id FROM telegram_link_tokens WHERE token = ? AND used_at IS NULL AND expires_at > ?`).get(token, new Date().toISOString());
         if (!link) return sendJson(res, 200, { ok: true, reply: 'Ulash havolasi eskirgan yoki ishlatilgan. Saytdan yangi havola oling.' });
         const conflict = db.prepare('SELECT id FROM users WHERE telegram_id = ? AND id <> ?').get(telegramId, link.user_id);
-        if (conflict) return sendJson(res, 200, { ok: true, reply: 'Bu Telegram akkaunti boshqa EduPath profiliga ulangan.' });
+        if (conflict) return sendJson(res, 200, { ok: true, reply: 'Bu Telegram akkaunti boshqa UniUfq profiliga ulangan.' });
         db.prepare('UPDATE users SET telegram_id = ?, telegram_username = ?, telegram_first_name = ? WHERE id = ?')
           .run(telegramId, String(from.username || ''), String(from.first_name || ''), link.user_id);
         db.prepare('UPDATE telegram_link_tokens SET used_at = ? WHERE token = ?').run(new Date().toISOString(), token);
-        return sendJson(res, 200, { ok: true, reply: 'Telegram akkauntingiz EduPath profilingizga muvaffaqiyatli ulandi.' });
+        return sendJson(res, 200, { ok: true, reply: 'Telegram akkauntingiz UniUfq profilingizga muvaffaqiyatli ulandi.' });
       }
       let user = telegramProfile(db, telegramId);
       if (!user) {
@@ -239,7 +239,7 @@ async function handleTelegramRoutes(req, res, pathname, url, db, currentUser, ss
           .run(tokenHash, user.id, new Date(now.getTime() + 5 * 60 * 1000).toISOString(), now.toISOString());
         loginHint = `\nSaytga xavfsiz kirish (5 daqiqa): ${config.APP_BASE_URL}/#telegram_login=${token}`;
       }
-      return sendJson(res, 200, { ok: true, reply: `Salom, ${user.full_name}! EduPath profilingiz tayyor. Profil va bildirishnomalar uchun /profile yoki /notifications buyrug‘idan foydalaning.${loginHint}` });
+      return sendJson(res, 200, { ok: true, reply: `Salom, ${user.full_name}! UniUfq profilingiz tayyor. Profil va bildirishnomalar uchun /profile yoki /notifications buyrug‘idan foydalaning.${loginHint}` });
     }
     const user = telegramProfile(db, telegramId);
     if (!user) return sendJson(res, 200, { ok: true, reply: 'Avval /start yuborib hisob yarating yoki saytdagi profilingizni Telegram bilan ulang.' });
@@ -307,7 +307,7 @@ async function handleTelegramRoutes(req, res, pathname, url, db, currentUser, ss
       db.prepare('UPDATE conversations SET updated_at = ? WHERE id = ?').run(now, conversationId);
       const message = db.prepare('SELECT m.*, u.full_name AS sender_name, u.role AS sender_role FROM messages m JOIN users u ON u.id=m.sender_id WHERE m.id=?').get(messageId);
       sseHub?.emitToUser(conv.student_user_id, 'new_message', { conversation_id: conversationId, message });
-      void sendTelegramNotification(db, conv.student_user_id, `EduPath: mentoringiz bot orqali javob berdi. Suhbat #${conversationId}.`);
+      void sendTelegramNotification(db, conv.student_user_id, `UniUfq: mentoringiz bot orqali javob berdi. Suhbat #${conversationId}.`);
       return sendJson(res, 200, { ok: true, reply: `Javobingiz sayt kabinetidagi suhbatga yuborildi. Suhbat #${conversationId}.` });
     }
 
@@ -321,7 +321,7 @@ async function handleTelegramRoutes(req, res, pathname, url, db, currentUser, ss
     }
     if (/^\/(profile|profil)(\s|$)/i.test(text)) {
       const profile = db.prepare('SELECT education_goal, target_countries, interests, ielts_score, gpa_score FROM user_profiles WHERE user_id = ?').get(user.id);
-      return sendJson(res, 200, { ok: true, reply: `EduPath profilingiz: ${user.full_name}\nMaqsad: ${profile?.education_goal || 'ko‘rsatilmagan'}\nMamlakatlar: ${profile?.target_countries || 'ko‘rsatilmagan'}\nQiziqishlar: ${profile?.interests || 'ko‘rsatilmagan'}\nIELTS: ${profile?.ielts_score ?? '—'} | GPA: ${profile?.gpa_score ?? '—'}` });
+      return sendJson(res, 200, { ok: true, reply: `UniUfq profilingiz: ${user.full_name}\nMaqsad: ${profile?.education_goal || 'ko‘rsatilmagan'}\nMamlakatlar: ${profile?.target_countries || 'ko‘rsatilmagan'}\nQiziqishlar: ${profile?.interests || 'ko‘rsatilmagan'}\nIELTS: ${profile?.ielts_score ?? '—'} | GPA: ${profile?.gpa_score ?? '—'}` });
     }
     if (/^\/(notifications|bildirishnomalar)(\s|$)/i.test(text)) {
       const unread = db.prepare(`SELECT COUNT(*) AS count FROM messages m JOIN conversations c ON c.id=m.conversation_id

@@ -14,7 +14,7 @@ function seedDatabase(db) {
 
   const adminId = insertUser.run(
     'admin@edupath.uz',
-    'EduPath Boshqaruvchisi (Demo)',
+    'UniUfq Boshqaruvchisi (Demo)',
     hashPassword('AdminEduPath2026!'),
     'admin',
     'user',
@@ -770,7 +770,7 @@ function seedDatabase(db) {
 
   // Savol-javoblar
   const insertFaq = db.prepare(`INSERT INTO faqs (question, answer, sort_order) VALUES (?, ?, ?)`);
-  insertFaq.run('EduPath qabul yoki grantni kafolatlaydimi?', 'Yo‘q. EduPath abituriyentlarga ma’lumot izlash, hujjatlarni rejalashtirish va mentorlardan maslahat olishda ko‘maklashadi. Qabul va stipendiya qarorlarini faqat tegishli universitet va grant tashkilotlari qabul qiladi.', 1);
+  insertFaq.run('UniUfq qabul yoki grantni kafolatlaydimi?', 'Yo‘q. UniUfq abituriyentlarga ma’lumot izlash, hujjatlarni rejalashtirish va mentorlardan maslahat olishda ko‘maklashadi. Qabul va stipendiya qarorlarini faqat tegishli universitet va grant tashkilotlari qabul qiladi.', 1);
   insertFaq.run('Mentor bo‘lish uchun ariza yuborilgach darhol mentorlik qilish mumkinmi?', 'Yo‘q. Xavfsizlik va ishonchlilik uchun har bir mentor arizasi administrator tomonidan tekshiriladi. Tasdiqlanmaguncha mentorlik va foydalanuvchilar bilan yozishish yopiq turadi.', 2);
   insertFaq.run('Universitet talablari va muddatlari qanchalik yangilanadi?', 'Har bir universitet va stipendiya kartasida manba URL va “oxirgi tekshirilgan sana” ko‘rsatilgan. Qabul shartlari o‘zgarishi mumkinligi sababli hujjat topshirishdan oldin rasmiy qabul sahifasini tekshirish tavsiya etiladi.', 3);
   insertFaq.run('Suhbatlar maxfiyligi qanday ta’minlanadi?', 'Har bir foydalanuvchi va mentor faqat o‘ziga tegishli suhbatlarni ko‘ra oladi. Mentor foydalanuvchiga birinchi bo‘lib faqat administrator ruxsat bergan taqdirda yoza oladi.', 4);

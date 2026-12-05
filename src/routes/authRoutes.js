@@ -161,9 +161,9 @@ async function handleAuthRoutes(req, res, pathname, url, db, currentUser, { send
     try {
       await sendFn({
         to: email,
-        subject: 'EduPath — Elektron pochtangizni tasdiqlang',
-        text: `Assalomu alaykum, ${fullName}!\n\nEduPath hisobingizni faollashtirish uchun tasdiqlash kodingiz: ${code}\nYoki quyidagi havolani oching: ${verifyUrl}\n\nAgar siz ro‘yxatdan o‘tmagan bo‘lsangiz, bu xabarni e’tiborsiz qoldiring.`,
-        html: `<p>Assalomu alaykum, <strong>${fullName}</strong>!</p><p>EduPath hisobingizni faollashtirish uchun 6 xonali tasdiqlash kodingiz: <strong style="font-size:20px;letter-spacing:3px">${code}</strong></p><p>Yoki quyidagi havolani oching: <a href="${verifyUrl}">Elektron pochtani tasdiqlash</a></p>`,
+        subject: 'UniUfq — Elektron pochtangizni tasdiqlang',
+        text: `Assalomu alaykum, ${fullName}!\n\nUniUfq hisobingizni faollashtirish uchun tasdiqlash kodingiz: ${code}\nYoki quyidagi havolani oching: ${verifyUrl}\n\nAgar siz ro‘yxatdan o‘tmagan bo‘lsangiz, bu xabarni e’tiborsiz qoldiring.`,
+        html: `<p>Assalomu alaykum, <strong>${fullName}</strong>!</p><p>UniUfq hisobingizni faollashtirish uchun 6 xonali tasdiqlash kodingiz: <strong style="font-size:20px;letter-spacing:3px">${code}</strong></p><p>Yoki quyidagi havolani oching: <a href="${verifyUrl}">Elektron pochtani tasdiqlash</a></p>`,
       });
     } catch {
       return sendJson(res, 201, {
@@ -271,7 +271,7 @@ async function handleAuthRoutes(req, res, pathname, url, db, currentUser, { send
     try {
       await sendFn({
         to: email,
-        subject: 'EduPath — Elektron pochtani qayta tasdiqlash',
+        subject: 'UniUfq — Elektron pochtani qayta tasdiqlash',
         text: `Salom, ${user.full_name}!\n\nTasdiqlash kodingiz: ${code}\nHavola: ${verifyUrl}`,
         html: `<p>Salom, <strong>${user.full_name}</strong>!</p><p>Tasdiqlash kodingiz: <strong>${code}</strong></p><p><a href="${verifyUrl}">Elektron pochtani tasdiqlash</a></p>`,
       });
@@ -383,7 +383,7 @@ async function handleAuthRoutes(req, res, pathname, url, db, currentUser, { send
       try {
         await sendFn({
           to: email,
-          subject: 'EduPath — Parolni tiklash so‘rovi',
+          subject: 'UniUfq — Parolni tiklash so‘rovi',
           text: `Salom, ${user.full_name}!\n\nYangi parol o‘rnatish uchun havola: ${resetUrl}`,
           html: `<p>Salom, <strong>${user.full_name}</strong>!</p><p>Yangi parol o‘rnatish uchun quyidagi havolani oching: <a href="${resetUrl}">Parolni tiklash</a></p>`,
         });

@@ -59,9 +59,9 @@ function renderHeader(currentPath) {
   return `
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" data-link class="brand" aria-label="EduPath bosh sahifasi">
+        <a href="/" data-link class="brand" aria-label="UniUfq bosh sahifasi">
           <span class="brand-mark">${icon('cap')}</span>
-          <span>EduPath</span>
+          <span>UniUfq</span>
         </a>
 
         <nav class="nav-links" aria-label="Asosiy menyu">
@@ -113,7 +113,7 @@ function renderFooter() {
           <div>
             <div class="brand" style="color:#fff;margin-bottom:10px">
               <span class="brand-mark">${icon('cap')}</span>
-              <span>EduPath</span>
+              <span>UniUfq</span>
             </div>
             <p class="text-sm" style="color:#94a3b8;margin:0">
               O‘zbekistondagi davlat, xususiy, diplomatik oliygohlar hamda xalqaro Top-1000 universitetlar, stipendiyalar va tasdiqlangan mentorlar platformasi.
@@ -146,7 +146,7 @@ function renderFooter() {
           </div>
         </div>
         <div class="text-xs" style="border-top:1px solid #334155;padding-top:18px;color:#94a3b8">
-          © 2026 EduPath. Universitetlar va stipendiyalar haqidagi ma’lumotlar rasmiy manbalarga asoslangan; qabul shartlarini rasmiy sahifalardan tekshiring.
+          © 2026 UniUfq. Universitetlar va stipendiyalar haqidagi ma’lumotlar rasmiy manbalarga asoslangan; qabul shartlarini rasmiy sahifalardan tekshiring.
         </div>
       </div>
     </footer>

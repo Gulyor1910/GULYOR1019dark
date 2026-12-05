@@ -11,7 +11,7 @@ export async function renderLegalPage(container, { page }) {
           <h1 style="margin-top:0">Maxfiylik siyosati</h1>
           <p class="text-muted text-sm">Oxirgi yangilanish: 2026-yil 3-dekabr</p>
           <h3>1. Yig‘iladigan ma’lumotlar</h3>
-          <p>EduPath foydalanuvchilarning ro‘yxatdan o‘tish ma’lumotlari (ism-familiya, elektron pochta), shaxsiy kabinetdagi ta’lim maqsadlari, saqlangan oliygohlar, hujjat tayyorgarligi holati hamda mentor arizasi ma’lumotlarini saqlaydi.</p>
+          <p>UniUfq foydalanuvchilarning ro‘yxatdan o‘tish ma’lumotlari (ism-familiya, elektron pochta), shaxsiy kabinetdagi ta’lim maqsadlari, saqlangan oliygohlar, hujjat tayyorgarligi holati hamda mentor arizasi ma’lumotlarini saqlaydi.</p>
           <h3>2. Maxfiy hujjatlar va yozishmalar</h3>
           <p>Mentor arizasida topshirilgan tasdiqlovchi hujjatlar faqat ariza beruvchi va administratorga ko‘rinadi. Foydalanuvchi va mentor o‘rtasidagi suhbatlar faqat suhbat ishtirokchilari uchun ochiq bo‘lib, boshqa foydalanuvchilar yoki begona mentorlarga ko‘rsatilmaydi.</p>
           <h3>3. Xavfsizlik choralari</h3>
@@ -28,7 +28,7 @@ export async function renderLegalPage(container, { page }) {
         <div class="card">
           <h1 style="margin-top:0">Foydalanish shartlari</h1>
           <h3>1. Axborot va tavsiyalar xususiyati</h3>
-          <p>EduPath katalogidagi universitetlar, dasturlar va stipendiyalar haqidagi ma’lumotlar yo‘l-yo‘riq berish maqsadida taqdim etiladi. Platforma hech bir universitetga kirish yoki grant yutish kafolatini bermaydi.</p>
+          <p>UniUfq katalogidagi universitetlar, dasturlar va stipendiyalar haqidagi ma’lumotlar yo‘l-yo‘riq berish maqsadida taqdim etiladi. Platforma hech bir universitetga kirish yoki grant yutish kafolatini bermaydi.</p>
           <h3>2. Rasmiy manbalarni tekshirish</h3>
           <p>Qabul shartlari, to‘lov miqdorlari va muddatlar o‘zgarishi mumkin. Har bir foydalanuvchi hujjat topshirishdan oldin universitetning rasmiy qabul sahifasini tekshirishi shart.</p>
           <h3>3. Mentorlik odobi va xavfsizlik</h3>

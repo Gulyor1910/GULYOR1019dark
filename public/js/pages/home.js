@@ -72,7 +72,7 @@ export async function renderHomePage(container, { navigate }) {
             O‘zbekiston va xorijiy universitetlarga <span class="hero-gradient-text">ishonchli tayyorgarlik</span>
           </h1>
           <p class="hero-desc">
-            EduPath — abituriyent va talabalarga GPA hamda til darajasiga mos universitet va stipendiyalarni topish, hujjatlarni rejalashtirish, CV va motivatsion xatni Gemini AI yordamida takomillashtirish hamda tasdiqlangan mentorlar bilan maslahatlashishda ko‘maklashadi.
+            UniUfq — abituriyent va talabalarga GPA hamda til darajasiga mos universitet va stipendiyalarni topish, hujjatlarni rejalashtirish, CV va motivatsion xatni Gemini AI yordamida takomillashtirish hamda tasdiqlangan mentorlar bilan maslahatlashishda ko‘maklashadi.
           </p>
 
           <div class="hero-ctas">
@@ -89,7 +89,7 @@ export async function renderHomePage(container, { navigate }) {
           <div id="home-search-results" class="mt-2"></div>
 
           <p class="text-xs text-muted mt-2" style="margin-bottom:0">
-            Eslatma: EduPath qabul yoki grantni kafolatlamaydi; AI xulosalari maslahat sifatida beriladi va rasmiy talablarni universitet saytlaridan tekshirish shart.
+            Eslatma: UniUfq qabul yoki grantni kafolatlamaydi; AI xulosalari maslahat sifatida beriladi va rasmiy talablarni universitet saytlaridan tekshirish shart.
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export async function renderHomePage(container, { navigate }) {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">EduPath sizga qanday yordam beradi?</h2>
+            <h2 class="section-title">UniUfq sizga qanday yordam beradi?</h2>
             <p class="section-sub">O‘zbekiston va xorijiy universitetlarga tayyorlanish uchun birlashtirilgan vositalar.</p>
           </div>
         </div>

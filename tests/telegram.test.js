@@ -113,6 +113,24 @@ test('Telegram /mentor xabari sayt chatiga yoziladi va tasdiqlangan mentor /javo
   assert.equal(app.db.prepare('SELECT COUNT(*) AS count FROM messages WHERE conversation_id = ?').get(conversation.id).count, 2);
 });
 
+test('Telegram /profile, /notifications, /suhbatlar va /help buyruqlari backenddan javob qaytaradi', async () => {
+  const commands = [
+    ['/profile', /UniUfq profilingiz: Talaba Test/],
+    ['/notifications', /Bildirishnomalar:/],
+    ['/suhbatlar', /Suhbatlaringiz|Hozircha suhbat yo‘q/],
+    ['/help', /Buyruqlar:[\s\S]*\/mentor[\s\S]*\/javob/],
+  ];
+
+  for (const [text, expected] of commands) {
+    const response = await invoke(app.requestHandler, '/api/internal/telegram/update', {
+      headers: { 'x-edupath-bot-secret': config.BOT_INTERNAL_SECRET },
+      body: { message: { from: { id: 81001, first_name: 'Talaba' }, chat: { id: 81001, type: 'private' }, text } },
+    });
+    assert.equal(response.status, 200, `${text} status`);
+    assert.match(response.data.reply, expected, `${text} reply`);
+  }
+});
+
 test('Ichki bot endpointi faylni tekshiradi, Gemini javobini qaytaradi va kabinet Eslatmalariga saqlaydi', async () => {
   const originalFetch = global.fetch;
   let sentPrompt = '';

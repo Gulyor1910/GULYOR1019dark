@@ -85,7 +85,7 @@ async function dispatchUpdate(update, markComplete) {
   const chat = message?.chat || callback?.message?.chat;
   if (chat && chat.type !== 'private') {
     markComplete();
-    await telegramApi('sendMessage', { chat_id: chat.id, text: 'EduPath botidagi akkaunt va hujjat amallarini maxfiylik uchun shaxsiy chatda bajaring.' });
+    await telegramApi('sendMessage', { chat_id: chat.id, text: 'UniUfq botidagi akkaunt va hujjat amallarini maxfiylik uchun shaxsiy chatda bajaring.' });
     return;
   }
   const fileMessage = message && (message.document || message.photo);
@@ -179,4 +179,4 @@ if (!webhookSecret || !internalSecret || !config.TELEGRAM_BOT_TOKEN) {
   console.error('TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET va BOT_INTERNAL_SECRET sozlanishi kerak.');
   process.exit(1);
 }
-server.listen(PORT, process.env.HOST || '0.0.0.0', () => console.log(`EduPath Telegram bot webhook :${PORT} portda tayyor.`));
+server.listen(PORT, process.env.HOST || '0.0.0.0', () => console.log(`UniUfq Telegram bot webhook :${PORT} portda tayyor.`));

@@ -112,7 +112,7 @@ async function handleChatRoutes(req, res, pathname, url, db, currentUser, sseHub
       student_name: currentUser.full_name,
       topic,
     });
-    void sendTelegramNotification(db, mentorUserId, `EduPath: sizga yangi mentorlik surovi keldi. Mavzu: ${topic}`);
+    void sendTelegramNotification(db, mentorUserId, `UniUfq: sizga yangi mentorlik surovi keldi. Mavzu: ${topic}`);
 
     logAudit(db, {
       actorId: currentUser.id,
@@ -188,7 +188,7 @@ async function handleChatRoutes(req, res, pathname, url, db, currentUser, sseHub
 
     const msg = db.prepare('SELECT * FROM messages WHERE id = ?').get(msgId);
     sseHub.emitToUser(studentUserId, 'new_message', { conversation_id: convId, message: msg });
-    void sendTelegramNotification(db, studentUserId, `EduPath: ${currentUser.full_name} sizga yangi xabar yubordi.`);
+    void sendTelegramNotification(db, studentUserId, `UniUfq: ${currentUser.full_name} sizga yangi xabar yubordi.`);
 
     return sendJson(res, 201, {
       message: 'Foydalanuvchiga xabar yuborildi.',
@@ -286,7 +286,7 @@ async function handleChatRoutes(req, res, pathname, url, db, currentUser, sseHub
 
       const otherId = conv.student_user_id === currentUser.id ? conv.mentor_user_id : conv.student_user_id;
       sseHub.emitToUser(otherId, 'new_message', { conversation_id: convId, message });
-      void sendTelegramNotification(db, otherId, `EduPath: ${currentUser.full_name} sizga yangi mentorlik xabari yubordi.`);
+      void sendTelegramNotification(db, otherId, `UniUfq: ${currentUser.full_name} sizga yangi mentorlik xabari yubordi.`);
 
       return sendJson(res, 201, { message });
     }

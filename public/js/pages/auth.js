@@ -43,7 +43,7 @@ export function renderLoginPage(container, { navigate }) {
     <div class="container section" style="max-width:520px">
       <div class="card">
         <h1 style="margin-top:0">Tizimga kirish</h1>
-        <p class="text-muted text-sm">EduPath shaxsiy kabineti, mentorlik yoki boshqaruv paneliga kiring.</p>
+        <p class="text-muted text-sm">UniUfq shaxsiy kabineti, mentorlik yoki boshqaruv paneliga kiring.</p>
 
         <div id="login-error" class="alert alert-danger" style="display:none"></div>
         <div id="login-verify-help" class="alert alert-amber" style="display:none">

@@ -367,7 +367,7 @@ export async function renderMentorsPage(container, { navigate }) {
           ? `<div class="empty-state">
               <h3 style="margin-top:0;color:var(--navy)">Hozircha ommaviy ro‘yxatda tasdiqlangan haqiqiy mentorlar mavjud emas</h3>
               <p class="text-sm text-muted" style="max-width:560px;margin:0 auto 16px">
-                EduPath tasdiqlanmagan tajriba yoki namuna profillarni haqiqiy mentor sifatida ko‘rsatmaydi. Agar siz xalqaro yoki O‘zbekiston oliygohida o‘qiyotgan/bitirgan bo‘lsangiz, ariza topshirib administrator tekshiruvidan o‘tishingiz mumkin.
+                UniUfq tasdiqlanmagan tajriba yoki namuna profillarni haqiqiy mentor sifatida ko‘rsatmaydi. Agar siz xalqaro yoki O‘zbekiston oliygohida o‘qiyotgan/bitirgan bo‘lsangiz, ariza topshirib administrator tekshiruvidan o‘tishingiz mumkin.
               </p>
               <a href="/mentor-panel" data-link class="btn btn-outline">Mentor arizasi topshirish</a>
             </div>`

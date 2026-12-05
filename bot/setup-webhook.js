@@ -1,4 +1,5 @@
 const { config } = require('../src/config');
+const commands = require('./commands');
 
 async function main() {
   const webhookUrl = (process.env.TELEGRAM_WEBHOOK_URL || '').trim();
@@ -13,15 +14,7 @@ async function main() {
   if (!response.ok || !result.ok) throw new Error(result.description || 'Telegram webhook sozlanmadi.');
   const commandsResponse = await fetch(`https://api.telegram.org/bot${config.TELEGRAM_BOT_TOKEN}/setMyCommands`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ commands: [
-      { command: 'start', description: 'EduPath akkauntini ochish yoki ulash' },
-      { command: 'profile', description: 'EduPath profil ma’lumotlarini ko‘rish' },
-      { command: 'notifications', description: 'Bildirishnoma va arizalarni ko‘rish' },
-      { command: 'mentor', description: 'Mentor tanlash yoki xabar yuborish' },
-      { command: 'suhbatlar', description: 'Mentor suhbatlari ro‘yxati' },
-      { command: 'javob', description: 'Mentor sifatida suhbatga javob berish' },
-      { command: 'help', description: 'Buyruqlar va yordam' },
-    ] }),
+    body: JSON.stringify({ commands }),
   });
   const commandsResult = await commandsResponse.json();
   if (!commandsResponse.ok || !commandsResult.ok) throw new Error(commandsResult.description || 'Telegram bot buyruqlari sozlanmadi.');
