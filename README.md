@@ -48,6 +48,7 @@ Asosiy qiymatlar:
 | `PORT`, `HOST` | Sayt/API bind porti va interfeysi |
 | `TRUST_PROXY` | Reverse proxy `X-Forwarded-For` ni ishonchli tarzda qayta yozsa `true` qiling; aks holda `false` qoldiring |
 | `APP_BASE_URL` | Saytning ommaviy origin’i; email, Telegram login va CORS uchun |
+| `ALLOWED_ORIGINS` | Qo‘shimcha ruxsat etilgan originlar; Firebase’da `web.app` va `firebaseapp.com` domenlarini vergul bilan yozing |
 | `EDUPATH_DB` | SQLite fayl yo‘li; persistent diskda joylashtiring |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | Faqat backenddan ishlatiladigan Gemini kaliti va model nomi |
 | `RESEND_API_KEY` yoki `SMTP_*`, `EMAIL_FROM` | Email tasdiqlash va parolni tiklash |
@@ -110,9 +111,9 @@ Loyiha bitta backend service va bitta Telegram webhook service’dan iborat:
 1. GitHub repozitoriyani Railway’ga ulang va root katalogdan Node service oching. Backend start command `npm start` (`node server.js`) bo‘ladi.
 2. Backend service’ga Volume qo‘shib mount path’ni `/data` qiling. `EDUPATH_DB=/data/edupath.db` variable kiriting; SQLite fayli volume ichida saqlanishi shart.
 3. Alohida service’da shu GitHub repo/branch’ni tanlab, start command’ni `npm run start:bot` qiling. Bu service’ga volume kerak emas; `API_BASE_URL` ni backend service’ning HTTPS domainiga yo‘naltiring.
-4. Bot service дээр public domain нээж, `TELEGRAM_WEBHOOK_URL=https://<bot-domain>/telegram/webhook` болго. Backend-ийн `APP_BASE_URL=https://<backend-domain>`.
-5. Backend болон bot service-д `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `BOT_INTERNAL_SECRET` тохируул; backend-д мөн `GEMINI_API_KEY` болон mail provider secrets нэм.
-6. Deploy бүрийн дараа live сайтын `/api/home`, bot service-ийн `/health` шалга. BotFather webhook/commands-ийг live host URL-тэй болсны дараа `npm run setup:telegram-webhook`-ээр шинэчил.
+4. Bot service uchun public HTTPS domain ochib, `TELEGRAM_WEBHOOK_URL=https://<bot-domain>/telegram/webhook` ni sozlang. Backend service uchun `APP_BASE_URL=https://uniufq.web.app` va `ALLOWED_ORIGINS=https://uniufq.web.app,https://uniufq.firebaseapp.com` qiymatlarini kiriting.
+5. Backend va bot service’larda `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `BOT_INTERNAL_SECRET` ni sozlang; backend’ga `GEMINI_API_KEY` va email provider secrets’larini ham kiriting.
+6. Deploydan keyin live saytning `/api/home` va bot service’ning `/health` manzillarini tekshiring. BotFather webhook va buyruqlarini live HTTPS URL tayyor bo‘lgach `npm run setup:telegram-webhook` bilan yangilang.
 
 `Procfile` нь `web` ба `bot` start command-уудыг жагсаасан. Railway service тус бүрт өөр start command шаардлагатай тул хоёр service-ийг тус тусад нь үүсгэнэ. Free tier нь idle үед унтах, хэрэглээ/хадгалах багтаамжийн лимиттэй байж болно; live үнэ, лимитээ provider дээр шалгаж сонго.
 

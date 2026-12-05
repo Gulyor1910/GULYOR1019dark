@@ -27,6 +27,7 @@ const config = {
   TRUST_PROXY: String(process.env.TRUST_PROXY || 'false').toLowerCase() === 'true',
   DB_PATH: process.env.EDUPATH_DB || path.join(__dirname, '..', 'data', 'edupath.db'),
   APP_BASE_URL: (process.env.APP_BASE_URL || '').trim(),
+  ALLOWED_ORIGINS: (process.env.ALLOWED_ORIGINS || '').trim(),
   GEMINI_API_KEY: (process.env.GEMINI_API_KEY || '').trim(),
   GEMINI_MODEL: (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim(),
   GEMINI_API_BASE: 'https://generativelanguage.googleapis.com/v1beta',

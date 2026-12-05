@@ -31,6 +31,16 @@ function createApp({ dbPath = path.join(__dirname, '..', 'data', 'edupath.db'), 
   const apiRateBuckets = new Map();
   const publicDir = path.join(__dirname, '..', 'public');
   const indexHtmlPath = path.join(publicDir, 'index.html');
+  const allowedOrigins = new Set([config.APP_BASE_URL, ...config.ALLOWED_ORIGINS.split(',')]
+    .map((value) => {
+      try {
+        const parsed = new URL(value.trim());
+        return ['https:', 'http:'].includes(parsed.protocol) ? parsed.origin : '';
+      } catch {
+        return '';
+      }
+    })
+    .filter(Boolean));
 
   const requestHandler = async (req, res) => {
     try {
@@ -44,10 +54,9 @@ function createApp({ dbPath = path.join(__dirname, '..', 'data', 'edupath.db'), 
       setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
       setHeader('X-Frame-Options', 'DENY');
       const origin = req.headers.origin;
-      const allowedOrigin = process.env.APP_BASE_URL ? new URL(process.env.APP_BASE_URL).origin : '';
-      if (origin && origin !== allowedOrigin) return sendJson(res, 403, { error: 'Bu manbadan so‘rovga ruxsat berilmagan.' });
-      if (origin && allowedOrigin) {
-        setHeader('Access-Control-Allow-Origin', allowedOrigin);
+      if (origin && !allowedOrigins.has(origin)) return sendJson(res, 403, { error: 'Bu manbadan so‘rovga ruxsat berilmagan.' });
+      if (origin) {
+        setHeader('Access-Control-Allow-Origin', origin);
         setHeader('Vary', 'Origin');
         setHeader('Access-Control-Allow-Credentials', 'true');
       }

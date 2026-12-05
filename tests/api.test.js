@@ -2,6 +2,7 @@ const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { PassThrough } = require('node:stream');
 const { createApp } = require('../src/app');
+const { config } = require('../src/config');
 
 function extractCookie(setCookieHeader) {
   if (!setCookieHeader) return '';
@@ -9,19 +10,23 @@ function extractCookie(setCookieHeader) {
   return arr.map((c) => c.split(';')[0]).join('; ');
 }
 
-function invokeHandler(requestHandler, path, { method = 'GET', body, cookie = '' } = {}) {
+function invokeHandler(requestHandler, path, { method = 'GET', body, cookie = '', origin = '' } = {}) {
   return new Promise((resolve, reject) => {
     const req = new PassThrough();
     req.url = path;
     req.method = method;
     req.headers = { host: 'localhost', 'content-type': 'application/json' };
     if (cookie) req.headers.cookie = cookie;
+    if (origin) req.headers.origin = origin;
 
     const chunks = [];
     let statusCode = 200;
     let resHeaders = {};
 
     const res = new PassThrough();
+    res.setHeader = (name, value) => {
+      resHeaders[name.toLowerCase()] = value;
+    };
     res.writeHead = (code, hdrs = {}) => {
       statusCode = code;
       for (const [k, v] of Object.entries(hdrs)) {
@@ -56,8 +61,12 @@ describe('UniUfq to‘liq funksional va xavfsizlik testlari', () => {
   let db;
   const sentEmails = [];
   const baseUrl = '';
+  const originalAppBaseUrl = config.APP_BASE_URL;
+  const originalAllowedOrigins = config.ALLOWED_ORIGINS;
 
   before(() => {
+    config.APP_BASE_URL = 'https://uniufq.web.app';
+    config.ALLOWED_ORIGINS = 'https://uniufq.firebaseapp.com';
     const app = createApp({
       dbPath: ':memory:',
       seed: true,
@@ -72,6 +81,19 @@ describe('UniUfq to‘liq funksional va xavfsizlik testlari', () => {
 
   after(() => {
     db.close();
+    config.APP_BASE_URL = originalAppBaseUrl;
+    config.ALLOWED_ORIGINS = originalAllowedOrigins;
+  });
+
+  test('Firebase web.app va firebaseapp.com aliaslari CORS ruxsatida, begona origin esa bloklanadi', async () => {
+    for (const origin of ['https://uniufq.web.app', 'https://uniufq.firebaseapp.com']) {
+      const response = await invokeHandler(requestHandler, '/api/ai/status', { origin });
+      assert.equal(response.status, 200);
+      assert.equal(response.headers['access-control-allow-origin'], origin);
+      assert.equal(response.headers['access-control-allow-credentials'], 'true');
+    }
+    const denied = await invokeHandler(requestHandler, '/api/ai/status', { origin: 'https://example.invalid' });
+    assert.equal(denied.status, 403);
   });
 
   const reqJson = (_b, path, opts) => invokeHandler(requestHandler, path, opts);
